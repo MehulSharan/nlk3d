@@ -1,0 +1,241 @@
+/* Nobody Leaves KL - interactive 3D mock-up UI
+   Noir-literary palette: Ink Noir #131A22, Ledger Cream #F2EAD8,
+   Gold Foil #C9A227, Oxblood #8C1F28, Tideline Teal #2E6E6A, Slate #5B6570 */
+
+:root {
+  --ink: #131A22;
+  --cream: #F2EAD8;
+  --gold: #C9A227;
+  --oxblood: #8C1F28;
+  --teal: #2E6E6A;
+  --slate: #5B6570;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--cream);
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* ---- title card ---------------------------------------------------------- */
+.titlecard {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: 0.9rem 1.1rem 0.8rem;
+  background: rgba(19, 26, 34, 0.82);
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.titlecard h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  text-transform: uppercase;
+}
+
+.titlecard h1 em {
+  color: var(--gold);
+  font-style: normal;
+}
+
+.titlecard .sub {
+  margin: 0.35rem 0 0;
+  font-size: clamp(0.66rem, 1.1vw, 0.8rem);
+  font-style: italic;
+  color: #cfd4da;
+}
+
+.titlecard .venue {
+  margin: 0.3rem 0 0;
+  font-size: clamp(0.62rem, 1vw, 0.72rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.titlecard .creds {
+  margin: 0.4rem 0 0;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(242, 234, 216, 0.18);
+  font-size: clamp(0.58rem, 0.95vw, 0.7rem);
+  color: #a9b0b9;
+}
+
+/* ---- view buttons -------------------------------------------------------- */
+.views {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(3.6rem, calc(env(safe-area-inset-bottom) + 3.6rem));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  max-width: min(64rem, calc(100vw - 1.4rem));
+  pointer-events: auto;
+}
+
+.views button {
+  appearance: none;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  background: rgba(19, 26, 34, 0.85);
+  color: var(--cream);
+  font: 600 0.72rem/1 "Inter", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.views button:hover { background: rgba(140, 31, 40, 0.75); border-color: var(--gold); }
+.views button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.views button.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+/* ---- toggles ------------------------------------------------------------- */
+.toggles {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  top: max(1rem, env(safe-area-inset-top));
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: flex-end;
+  font-size: 0.72rem;
+}
+
+.toggles label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(19, 26, 34, 0.82);
+  border: 1px solid rgba(242, 234, 216, 0.25);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggles input { accent-color: var(--gold); }
+
+.toggles .shot {
+  appearance: none;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+  font: 700 0.72rem/1 "Inter", system-ui, sans-serif;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.toggles .shot:hover { background: #d9b43a; }
+
+/* ---- info panel ---------------------------------------------------------- */
+.info {
+  position: fixed;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: min(26rem, calc(100vw - 2rem));
+  background: rgba(19, 26, 34, 0.9);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: 0.74rem;
+}
+
+.info summary {
+  cursor: pointer;
+  padding: 0.55rem 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  list-style: none;
+}
+
+.info summary::-webkit-details-marker { display: none; }
+.info summary::before { content: "+ "; }
+.info[open] summary::before { content: "\2212 "; }
+
+.info-body { padding: 0.2rem 0.95rem 0.85rem; color: #d8d3c6; }
+.info-body p { margin: 0.45rem 0; line-height: 1.55; }
+.info-body strong { color: var(--cream); }
+.info-body .fine { color: #9aa1ab; font-size: 0.66rem; }
+
+/* ---- loader -------------------------------------------------------------- */
+#loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  z-index: 10;
+  transition: opacity 0.5s ease;
+}
+
+#loader.done { opacity: 0; pointer-events: none; }
+
+#loader span {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 3px solid rgba(201, 162, 39, 0.25);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- responsive ---------------------------------------------------------- */
+@media (max-width: 760px) {
+  .titlecard .creds { display: none; }
+  .views { bottom: max(3.1rem, calc(env(safe-area-inset-bottom) + 3.1rem)); }
+  .views button { font-size: 0.64rem; padding: 0.42rem 0.6rem; }
+  .toggles { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; max-width: 11rem; }
+  .info { width: min(22rem, calc(100vw - 2rem)); }
+  .info-body { font-size: 0.68rem; }
+}
+
+@media (max-width: 420px) {
+  .titlecard h1 { font-size: 1.05rem; }
+  .views button { padding: 0.4rem 0.5rem; font-size: 0.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .views button, .toggles .shot { transition: none; }
+  #loader span { animation-duration: 1.8s; }
+}

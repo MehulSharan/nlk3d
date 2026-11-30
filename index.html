@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody Leaves KL - Interactive 3D Event Mock-up | Imogen Hale-Tan at REXKL</title>
+<meta name="description" content="Interactive 3D mock-up of 'Nobody Leaves KL', a two-day book signing and meet-and-greet for crime novelist Imogen Hale-Tan at REXKL, Kuala Lumpur. Student coursework visual.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131A22'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='16' fill='%23C9A227' text-anchor='middle'%3ENL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./js/vendor/three.module.min.js",
+    "three/addons/controls/OrbitControls.js": "./js/vendor/OrbitControls.js"
+  }
+}
+</script>
+<script src="js/data.js"></script>
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive 3D model of the event hall: use the buttons below to visit each zone, drag to orbit and scroll to zoom"></canvas>
+
+<header class="titlecard" aria-hidden="false">
+  <h1>Nobody Leaves <em>KL</em></h1>
+  <p class="sub">An Imogen Hale-Tan weekend &mdash; two-day signing &amp; meet-and-greet</p>
+  <p class="venue">REXKL main hall &middot; 80 Jalan Sultan, Kuala Lumpur</p>
+  <p class="creds">Two-day event mock-up &middot; 200 Q&amp;A chairs &middot; one-way signing journey &middot; step-free routes</p>
+</header>
+
+<nav class="views" aria-label="Camera views">
+  <button data-view="overview" class="active" title="Whole-hall isometric view">Overview</button>
+  <button data-view="entry" title="Arrival and registration">Entry</button>
+  <button data-view="registration" title="The Visitor's Ledger registration desks">Registration</button>
+  <button data-view="sales" title="The Evidence Room book sales">Book&nbsp;sales</button>
+  <button data-view="cafe" title="The Tide Pool cafe pop-up">Caf&eacute;</button>
+  <button data-view="auditorium" title="Q&amp;A seating facing the LED stage">Auditorium</button>
+  <button data-view="stage" title="On the Record Q&amp;A stage">Stage</button>
+  <button data-view="queue" title="Switchback signing queue">Queue</button>
+  <button data-view="signing" title="5.2 m signing table with backdrop">Signing</button>
+  <button data-view="photo" title="The Alibi Wall photo point">Photo</button>
+</nav>
+
+<div class="toggles" role="group" aria-label="Display options">
+  <label><input type="checkbox" id="tgl-labels" checked> Zone labels</label>
+  <label><input type="checkbox" id="tgl-flow" checked> Guest flow</label>
+  <label><input type="checkbox" id="tgl-orbit"> Auto-orbit</label>
+  <button id="btn-shot" class="shot" title="Save a PNG still of the current view">Save still (PNG)</button>
+</div>
+
+<details class="info">
+  <summary>About this mock-up</summary>
+  <div class="info-body">
+    <p><strong>Scale model.</strong> The hall is modelled at 20.5&nbsp;m &times; 40.0&nbsp;m (&asymp;&nbsp;820&nbsp;m&sup2;, about 8,800&nbsp;sq&nbsp;ft), matching the published size of REXKL&rsquo;s main hall on Jalan Sultan, Kuala Lumpur &mdash; a 1947 heritage cinema turned arts-and-culture hub that also houses a flagship BookXcess bookstore. Venue lists capacity up to 350 guests; a 9&nbsp;m&nbsp;&times;&nbsp;4&nbsp;m LED screen, PA and lighting are included with the hall.</p>
+    <p><strong>The journey.</strong> Guests arrive from the atrium, register at &ldquo;The Visitor&rsquo;s Ledger&rdquo;, buy books in &ldquo;The Evidence Room&rdquo;, take a Q&amp;A seat, then join a pre-numbered switchback queue. The called queue number walks north up the one-way &ldquo;Corridor of Clues&rdquo; quote wall to the signing table, steps to the photo point at &ldquo;The Alibi Wall&rdquo;, and exits through the caf&eacute;, merch tables and the BookXcess store.</p>
+    <p><strong>Key numbers.</strong> 200 chairs + 4 wheelchair spaces with companion seats &middot; ~32&nbsp;m of queue (about 35 waiting) &middot; signing at ~1.8 signatures/min &rarr; 200 signatures in about 1&nbsp;h&nbsp;50&nbsp;m &middot; 4 sessions &times; 2&nbsp;h&nbsp;45 across Saturday and Sunday &middot; all aisles &ge;&nbsp;1.2&nbsp;m with a step-free route, priority lane and sign-language interpretation.</p>
+    <p class="fine">Fictional coursework visual for a UK university group project; the author, titles and attendance figures are invented for the brief. Drag to orbit, scroll to zoom, right-drag to pan. Keyboard shortcuts: 0&ndash;9 jump between views.</p>
+  </div>
+</details>
+
+<div id="loader" aria-hidden="true"><span></span></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
